@@ -1,0 +1,1150 @@
+/* =========================================================
+   DEIDREAM CREATIVE — PORTFOLIO STYLESHEET
+   Structure: Tokens > Reset > Utilities > Header > Hero >
+              Tools > About > Services > Portfolio >
+              Certificates > Contact > Footer > Responsive
+   ========================================================= */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+  /* Brand colors (from Deidream Creative brand guidelines) */
+  --color-primary: #5e5ac8;        /* deep purple — CTAs, key text */
+  --color-primary-light: #678dc1;  /* blue-purple — gradients, accents */
+  --color-accent: #E4BFEE;         /* soft lilac */
+  --color-bg: #FAF8FD;             /* warm off-white page background */
+  --color-bg-alt: #F1ECFB;         /* soft lavender section background */
+  --color-ink: #211B36;            /* near-black text, softer than pure black */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  --gradient-hero: linear-gradient(135deg, #678dc1 0%, #8b7fd4 50%, #E4BFEE 100%);
+  --gradient-text: linear-gradient(135deg, #5e5ac8, #678dc1);
+
+  /* Type */
+  --font-display: 'New Amsterdam', sans-serif;
+  --font-heading: 'New Amsterdam', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  /* Radius & shadow */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-round: 999px;
+  --shadow-soft: 0 8px 30px rgba(94, 90, 200, 0.15);
+  --shadow-lift: 0 16px 40px rgba(94, 90, 200, 0.22);
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  --max-width: 1200px;
+}
+
+/* ---------- 2. RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Default heading tone: Nunito Extrabold. New Amsterdam (--font-display) is
+   reserved for the handful of "hero-scale" headlines below — it only ships
+   in one weight, so using it everywhere flattened the hierarchy instead of
+   creating it. Card/label-level headings get their contrast from a heavy
+   grotesk weight instead. */
+h1, h2, h3, h4 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-sm);
+  color: var(--color-ink);
+}
+
+p { margin: 0 0 var(--space-sm); }
+
+a { color: inherit; text-decoration: none; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+img { max-width: 100%; display: block; }
+
+button { font-family: inherit; cursor: pointer; }
+
+/* Accessible focus state — visible on every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 3. UTILITIES ---------- */
+.eyebrow {
+  font-family: var(--font-script);
+  font-size: 1.3rem;
+  color: var(--color-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.center { text-align: center; margin-left: auto; margin-right: auto; }
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.section-subtext {
+  max-width: 560px;
+  color: #55506f;
+}
+
+.highlight {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: var(--radius-round);
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--gradient-text);
+  color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-outline {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+/* Placeholder visuals — dashed lavender box with a label, swap for real
+   images/graphics later. Applies to any element with class="placeholder-img" */
+.placeholder-img {
+  position: relative;
+  background: var(--color-bg-alt);
+  border: 2px dashed var(--color-primary-light);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  overflow: hidden;
+}
+
+.placeholder-img::before {
+  content: attr(data-placeholder);
+  padding: 0.5rem;
+}
+
+/* Ambient decorative blobs + sparkles — the "dream cloud" signature motif,
+   reused across sections at low opacity for atmosphere */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.5;
+  animation: float 10s ease-in-out infinite;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  color: var(--color-primary-light);
+  font-size: 1.4rem;
+  opacity: 0.7;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -25px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.9); }
+  50% { opacity: 0.9; transform: scale(1.1); }
+}
+
+/* ---------- 4. HEADER / NAV ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 248, 253, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(94, 90, 200, 0.1);
+  transition: box-shadow 0.25s ease;
+}
+
+.site-header.scrolled {
+  box-shadow: var(--shadow-soft);
+}
+
+.navbar {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--space-md);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo-mark {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+}
+
+.logo-text em { font-style: normal; color: var(--color-primary-light); }
+
+.nav-links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.nav-links a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.nav-links a.active-link {
+  color: var(--color-primary);
+}
+
+.nav-links a.active-link::after {
+  width: 100%;
+}
+
+.nav-cta { flex-shrink: 0; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 0.4rem;
+}
+
+.nav-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--color-ink);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 4.5 AMBIENT SECTION DECOR ---------- */
+/* Reuses the .blob/.sparkle utilities from section 3, scoped to each
+   section by ID so the same class names can be positioned differently
+   per section without collisions. This carries the hero's "dream cloud"
+   atmosphere through the rest of the page instead of leaving it isolated
+   to the top of the site. */
+.section-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#about .section-decor .blob-x { width: 220px; height: 220px; top: -40px; right: 6%; background: var(--color-accent); }
+#about .section-decor .blob-y { width: 180px; height: 180px; bottom: -60px; left: 2%; background: var(--color-primary-light); animation-delay: 2s; }
+#about .section-decor .sparkle-x { top: 6%; left: 38%; animation-delay: 0.8s; }
+
+#services .section-decor .blob-x { width: 260px; height: 260px; top: -80px; left: -80px; background: var(--color-primary-light); }
+#services .section-decor .blob-y { width: 220px; height: 220px; bottom: -100px; right: -60px; background: var(--color-accent); animation-delay: 1.4s; }
+#services .section-decor .sparkle-x { top: 14%; right: 12%; }
+#services .section-decor .sparkle-y { bottom: 18%; left: 8%; animation-delay: 2.1s; }
+
+#portfolio .section-decor .blob-x { width: 240px; height: 240px; top: 10%; right: -100px; background: var(--color-accent); }
+#portfolio .section-decor .blob-y { width: 180px; height: 180px; bottom: 5%; left: -80px; background: var(--color-primary-light); animation-delay: 1s; }
+
+#certificates .section-decor .blob-x { width: 240px; height: 240px; top: -60px; right: 4%; background: var(--color-primary-light); }
+#certificates .section-decor .blob-y { width: 200px; height: 200px; bottom: -70px; left: -60px; background: var(--color-accent); animation-delay: 1.8s; }
+#certificates .section-decor .sparkle-x { top: 8%; left: 10%; animation-delay: 0.5s; }
+
+#contact .section-decor .blob-x { width: 260px; height: 260px; top: -60px; left: -100px; background: var(--color-accent); }
+#contact .section-decor .blob-y { width: 200px; height: 200px; bottom: -80px; right: -80px; background: var(--color-primary-light); animation-delay: 2.4s; }
+#contact .section-decor .sparkle-x { top: 4%; right: 16%; animation-delay: 1.2s; }
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.hero-decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+.hero-decor .blob-1 {
+  width: 320px; height: 320px;
+  background: var(--color-accent);
+  top: -60px; left: -100px;
+}
+
+.hero-decor .blob-2 {
+  width: 260px; height: 260px;
+  background: var(--color-primary-light);
+  bottom: -80px; right: 10%;
+}
+
+.sparkle-1 { top: 10%; right: 30%; }
+.sparkle-2 { bottom: 20%; left: 5%; animation-delay: 1.5s; }
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+  margin-bottom: var(--space-sm);
+}
+
+.hero-subtext {
+  font-size: 1.05rem;
+  color: #4a4566;
+  max-width: 520px;
+  margin-bottom: var(--space-md);
+}
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-photo {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+}
+
+.floating-card {
+  position: absolute;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 0.7rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.85rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+.card-icon { font-size: 1.2rem; }
+
+.card-1 { top: 8%; left: -8%; }
+.card-2 { top: 45%; right: -12%; animation-delay: 1s; }
+.card-3 { bottom: 5%; left: -4%; animation-delay: 2s; }
+
+/* ---------- 6. TOOLS STRIP ---------- */
+.tools-strip {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.tools-categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+}
+
+.tools-category-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a84ab;
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.tools-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.tool-tile {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tool-tile:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 12px 24px rgba(94, 90, 200, 0.18);
+}
+
+.tool-tile img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: grayscale(1) opacity(0.55);
+  transition: filter 0.25s ease;
+}
+
+.tool-tile:hover img {
+  filter: grayscale(0) opacity(1);
+}
+
+/* Placeholder tool tiles (icons not yet gathered) keep the same circular
+   footprint as real icon tiles, just swap the dashed-box look in for a
+   smaller, tile-appropriate label */
+.tool-tile.placeholder-img {
+  border: 2px dashed var(--color-primary-light);
+  min-height: 0;
+  font-size: 0.65rem;
+  line-height: 1.1;
+  padding: 0.3rem;
+}
+
+.tool-tile.placeholder-img::before {
+  padding: 0;
+}
+
+/* ---------- 7. ABOUT ---------- */
+.about {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.about-photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.about-content { position: relative; z-index: 1; }
+
+.about-content h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  letter-spacing: 0;
+}
+
+/* ---------- 8. SERVICES ---------- */
+.services {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+  padding: var(--space-xl) var(--space-md);
+}
+
+.services > *:not(.services-grid) {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.services-grid {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: var(--space-lg) auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.service-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Cards with a sample image header (first four service cards) */
+.service-card.has-image {
+  padding: 0 0 var(--space-md);
+}
+
+.service-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.service-card.has-image:hover .service-image img {
+  transform: scale(1.06);
+}
+
+/* Brand-colored gradient overlay so sample photos blend with the palette
+   instead of sitting on top of it as raw stock imagery */
+.service-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(94, 90, 200, 0.55) 0%,
+    rgba(103, 141, 193, 0.35) 45%,
+    rgba(228, 191, 238, 0.15) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+.service-card.has-image .service-icon,
+.service-card.has-image h3,
+.service-card.has-image p {
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+}
+
+.service-card.has-image .service-icon { margin-top: 0; }
+
+.service-icon {
+  font-size: 1.8rem;
+  margin-bottom: var(--space-xs);
+}
+
+/* Icon-only cards (no sample photo yet) get a deliberate badge treatment —
+   a soft gradient circle behind the emoji, plus a touch more top padding —
+   so they read as an intentional card style rather than an "unfinished"
+   placeholder sitting next to the photo cards above them. */
+.service-card:not(.has-image) {
+  padding-top: calc(var(--space-md) + 0.25rem);
+  background: linear-gradient(165deg, var(--color-white) 60%, var(--color-bg-alt) 130%);
+}
+
+.service-card:not(.has-image) .service-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-primary-light));
+  box-shadow: var(--shadow-soft);
+  margin-bottom: var(--space-sm);
+  transition: transform 0.25s ease;
+}
+
+.service-card:not(.has-image):hover .service-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.service-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: #55506f;
+  margin: 0;
+}
+
+/* ---------- 9. PORTFOLIO ---------- */
+.portfolio {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.portfolio > *:not(.portfolio-grid) {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Masonry layout: each project's image renders at its own natural aspect
+   ratio (CSS columns instead of a fixed-ratio grid). The old approach forced
+   every image into a 16/10 frame with object-fit: contain, which meant wide
+   screenshots (like the Facebook cover) got squeezed into thick gradient
+   letterbox bars while square/tall pieces barely showed any. Letting card
+   height follow the image removes the mismatch entirely — no cropping,
+   no letterboxing, and every project reads at full size. */
+.portfolio-grid {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--space-lg);
+  columns: 2;
+  column-gap: var(--space-lg);
+}
+
+.portfolio-item {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 var(--space-lg);
+  break-inside: avoid;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portfolio-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+.portfolio-image {
+  display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.portfolio-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.portfolio-item:hover .portfolio-image img {
+  transform: scale(1.06);
+}
+
+.portfolio-content {
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+}
+
+.portfolio-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.portfolio-content p {
+  font-size: 0.88rem;
+  color: #55506f;
+  margin: 0;
+}
+
+/* ---------- 10. CERTIFICATES ---------- */
+.certificates {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+  padding: var(--space-xl) var(--space-md);
+}
+
+.certificates > *:not(.certificates-grid) {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.certificates-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: var(--space-lg) auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.certificate-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: stretch;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.certificate-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+.certificate-image {
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-bg-alt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+}
+
+.certificate-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.certificate-card:hover .certificate-image img {
+  transform: scale(1.05);
+}
+
+.certificate-content {
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.certificate-issuer {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0.4rem;
+}
+
+.certificate-content h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: 0;
+  margin-bottom: 0.6rem;
+}
+
+.certificate-content p {
+  font-size: 0.98rem;
+  color: #55506f;
+  margin: 0;
+}
+
+/* ---------- 11. CONTACT ---------- */
+/* Single centered column — this used to be a 2-col grid (card + form), but
+   the form was dropped, which left the card stranded in the left half with
+   a big empty gap beside it. */
+.contact {
+  position: relative;
+  overflow: hidden;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.contact-intro h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  letter-spacing: 0;
+}
+
+.contact-details { margin: var(--space-sm) 0; }
+
+.contact-link {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* Dark CTA card treatment for the contact intro panel */
+.contact-card {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(160deg, var(--color-ink) 0%, #2e2650 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-md);
+  box-shadow: var(--shadow-lift);
+}
+
+.contact-card h2,
+.contact-card p {
+  color: var(--color-white);
+}
+
+.contact-card p { opacity: 0.85; }
+
+.contact-card .eyebrow { color: var(--color-accent); opacity: 1; }
+
+.contact-email {
+  margin: var(--space-sm) 0 0;
+}
+
+.contact-email a {
+  font-weight: 600;
+  opacity: 0.95;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.contact-email a:hover {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+.contact-cta-buttons {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-md) 0;
+}
+
+.btn-white-outline {
+  display: inline-block;
+  min-width: 240px;
+  text-align: center;
+  background: transparent;
+  color: var(--color-white);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-white-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-white);
+  transform: translateY(-3px);
+}
+
+.social-icons {
+  display: flex;
+  gap: 0.75rem;
+  margin: var(--space-sm) 0;
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-white);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: var(--shadow-lift);
+}
+
+.social-icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.calendly-link { margin-top: var(--space-sm); }
+
+.contact-form {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.contact-form label {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.6rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid #ddd6f0;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary-light);
+}
+
+.contact-form button {
+  margin-top: var(--space-sm);
+  align-self: flex-start;
+}
+
+.form-status {
+  margin-top: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ---------- 12. FOOTER ---------- */
+.site-footer {
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.footer-brand .logo-mark {
+  width: 76px;
+  height: 76px;
+  margin-bottom: var(--space-xs);
+}
+
+.footer-brand p { margin: 0.2rem 0; font-family: var(--font-body); font-weight: 800; }
+
+.footer-tagline {
+  font-family: var(--font-script);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--color-accent);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-links a:hover { color: var(--color-accent); }
+
+.footer-socials { justify-content: flex-start; }
+
+.social-icons--dark .social-icon {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+}
+
+.social-icons--dark .social-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-copy {
+  grid-column: 1 / -1;
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.8rem;
+  color: #b3aecf;
+  text-align: center;
+}
+
+/* ---------- 13. RESPONSIVE ---------- */
+@media (max-width: 960px) {
+  .hero,
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo { order: -1; max-width: 320px; margin: 0 auto; }
+  .hero-visual { order: -1; margin-bottom: var(--space-md); }
+
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .certificate-card { grid-template-columns: 1fr; }
+  .certificate-image { min-height: 220px; }
+
+  .site-footer { grid-template-columns: 1fr; text-align: center; }
+  .footer-links { align-items: center; }
+  .footer-socials { justify-content: center; }
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-bg);
+    flex-direction: column;
+    padding: var(--space-md);
+    gap: var(--space-sm);
+    box-shadow: var(--shadow-soft);
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-toggle { display: flex; }
+  .nav-cta { display: none; }
+
+  .services-grid { grid-template-columns: 1fr; }
+  .portfolio-grid { columns: 1; }
+
+  .floating-card { display: none; }
+}
+
+/* Scroll Reveal Animation */
+
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.portfolio-image .promo-image{
+    width:50%;
+    display:block;
+    margin:30px auto;
+}
